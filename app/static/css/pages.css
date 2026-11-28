@@ -2,6 +2,13 @@
    PAGE HERO
 ========================================== */
 
+@font-face {
+    font-family: 'Samarkan';
+    src: url('/static/fonts/Samarkan.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
 .page-hero{
 
     background:

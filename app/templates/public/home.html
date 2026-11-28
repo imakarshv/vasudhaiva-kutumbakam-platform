@@ -18,9 +18,9 @@ Home
             
 
             <h1 class="hero-title">
-                ONE EARTH.<br>
-                ONE FAMILY.<br>
-                <span>ONE RESPONSIBILITY.</span>
+                ONE EARTH<br>
+                ONE FAMILY<br>
+                <span>ONE RESPONSIBILITY</span>
             </h1>
 
             <p class="hero-tagline">
@@ -54,137 +54,15 @@ Home
             <div class="circle-orbit orbit-outer"></div>
             <div class="circle-orbit orbit-middle"></div>
 
+            
             <!-- PHOTO WHEEL -->
-            <div class="circle-images">
+<div class="circle-images">
 
-    <svg class="photo-wheel" viewBox="0 0 500 500">
-
-        <defs>
-
-    <clipPath id="slice1">
-        <path d="M250 250 L250 0 A248 248 0 0 1 426.78 73.22 Z"/>
-    </clipPath>
-
-    <clipPath id="slice2">
-        <path d="M250 250 L426.78 73.22 A248 248 0 0 1 500 250 Z"/>
-    </clipPath>
-
-    <clipPath id="slice3">
-        <path d="M250 250 L500 250 A248 248 0 0 1 426.78 426.78 Z"/>
-    </clipPath>
-
-    <clipPath id="slice4">
-        <path d="M250 250 L426.78 426.78 A248 248 0 0 1 250 500 Z"/>
-    </clipPath>
-
-    <clipPath id="slice5">
-        <path d="M250 250 L250 500 A248 248 0 0 1 73.22 426.78 Z"/>
-    </clipPath>
-
-    <clipPath id="slice6">
-        <path d="M250 250 L73.22 426.78 A248 248 0 0 1 0 250 Z"/>
-    </clipPath>
-
-    <clipPath id="slice7">
-        <path d="M250 250 L0 250 A248 248 0 0 1 73.22 73.22 Z"/>
-    </clipPath>
-
-    <clipPath id="slice8">
-        <path d="M250 250 L73.22 73.22 A248 248 0 0 1 250 0 Z"/>
-    </clipPath>
-
-</defs>
-
-
-        <!-- 1 -->
-        <image
-            href="{{ url_for('static', path='images/ngocircle/tree.jpg') }}"
-            x="0"
-            y="0"
-            width="500"
-            height="500"
-            preserveAspectRatio="xMidYMid slice"
-            clip-path="url(#slice1)"
-        />
-
-        <!-- 2 -->
-        <image
-            href="{{ url_for('static', path='images/ngocircle/planting.jpg') }}"
-            x="0"
-            y="0"
-            width="500"
-            height="500"
-            preserveAspectRatio="xMidYMid slice"
-            clip-path="url(#slice2)"
-        />
-
-        <!-- 3 -->
-        <image
-            href="{{ url_for('static', path='images/ngocircle/drawing.jpg') }}"
-            x="0"
-            y="0"
-            width="500"
-            height="500"
-            preserveAspectRatio="xMidYMid slice"
-            clip-path="url(#slice3)"
-        />
-
-        <!-- 4 -->
-        <image
-            href="{{ url_for('static', path='images/ngocircle/animal.jpg') }}"
-            x="0"
-            y="0"
-            width="500"
-            height="500"
-            preserveAspectRatio="xMidYMid slice"
-            clip-path="url(#slice4)"
-        />
-
-        <!-- 5 -->
-        <image
-            href="{{ url_for('static', path='images/ngocircle/earth.jpg') }}"
-            x="0"
-            y="0"
-            width="500"
-            height="500"
-            preserveAspectRatio="xMidYMid slice"
-            clip-path="url(#slice5)"
-        />
-
-        <!-- 6 -->
-        <image
-            href="{{ url_for('static', path='images/ngocircle/community.jpg') }}"
-            x="0"
-            y="0"
-            width="500"
-            height="500"
-            preserveAspectRatio="xMidYMid slice"
-            clip-path="url(#slice6)"
-        />
-
-        <!-- 7 -->
-        <image
-            href="{{ url_for('static', path='images/ngocircle/people.jpg') }}"
-            x="0"
-            y="0"
-            width="500"
-            height="500"
-            preserveAspectRatio="xMidYMid slice"
-            clip-path="url(#slice7)"
-        />
-
-        <!-- 8 -->
-        <image
-            href="{{ url_for('static', path='images/ngocircle/water.jpg') }}"
-            x="0"
-            y="0"
-            width="500"
-            height="500"
-            preserveAspectRatio="xMidYMid slice"
-            clip-path="url(#slice8)"
-        />
-
-    </svg>
+    <img
+        src="{{ url_for('static', path='images/ngocircle/home-circle.png') }}"
+        alt="Vasudhaiva Kutumbakam – Circle of Life"
+        class="photo-wheel"
+    >
 
 </div>
 

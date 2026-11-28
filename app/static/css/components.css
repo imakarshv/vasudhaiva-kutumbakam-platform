@@ -2,6 +2,13 @@
    BUTTONS
 ========================================== */
 
+@font-face {
+    font-family: 'Samarkan';
+    src: url('/static/fonts/Samarkan.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
 .btn-primary,
 .btn-secondary,
 .support-btn{
@@ -110,7 +117,7 @@
 
 .logo-text{
 
-    font-family:"Playfair Display",serif;
+    font-family:"Samarkan",serif;
 
     font-size:1.6rem;
 
