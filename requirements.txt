@@ -9,3 +9,4 @@ pandas
 numpy
 starlette
 itsdangerous
+pwdlib[argon2]
