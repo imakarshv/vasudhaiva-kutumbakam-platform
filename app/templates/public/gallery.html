@@ -1,16 +1,21 @@
+
 {% extends "base.html" %}
 
 {% block title %}
-Gallery
+Activities & Gallery
 {% endblock %}
 
 {% block content %}
 
-<section class="page-hero">
+<!-- ==========================================
+     HERO SECTION
+========================================== -->
+
+<section class="page-hero activities-hero">
 
     <div class="container">
 
-        <p class="section-label">GALLERY</p>
+        <p class="section-label">OUR ACTIVITIES</p>
 
         <h1>
             Moments Of
@@ -19,44 +24,108 @@ Gallery
         </h1>
 
         <p class="hero-sub">
-
             Every picture tells the story of people coming together
-            to serve nature and society.
-
+            to serve nature, support communities, and create a better world.
         </p>
 
     </div>
 
 </section>
 
-<section class="page-content">
+
+<!-- ==========================================
+     FEATURED ACTIVITIES
+========================================== -->
+
+<section class="activities-featured">
 
     <div class="container">
 
-        <p class="section-label">PHOTO GALLERY</p>
+        <div class="activities-heading">
 
-        <h2>
+            <p class="section-label">WHAT WE DO</p>
 
-            Capturing
-            <br>
+            <h2>
+                Small Actions.
+                <br>
+                <em>Meaningful Change.</em>
+            </h2>
 
-            <em>Our Journey</em>
+            <p class="activities-intro">
+                From caring for the environment to supporting people in need,
+                every initiative is a step towards a more compassionate world.
+            </p>
 
-        </h2>
+        </div>
 
-        <div class="gallery-grid">
 
-            <div class="gallery-item">Coming Soon</div>
+        <div class="featured-grid">
 
-            <div class="gallery-item">Coming Soon</div>
+            {% if activities %}
 
-            <div class="gallery-item">Coming Soon</div>
+                {% for activity in activities %}
 
-            <div class="gallery-item">Coming Soon</div>
+                    <article class="featured-card">
 
-            <div class="gallery-item">Coming Soon</div>
+                        <div class="featured-card-visual">
 
-            <div class="gallery-item">Coming Soon</div>
+                            <span class="activity-number">
+                                {{ "%02d"|format(loop.index) }}
+                            </span>
+
+                            {% if activity.image_path %}
+
+                                <img
+                                    src="{{ activity.image_path }}"
+                                    alt="{{ activity.title }}"
+                                    class="activity-image"
+                                >
+
+                            {% else %}
+
+                                <span class="activity-symbol">♡</span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="featured-card-content">
+
+                            <p class="activity-category">
+                                {{ activity.category | upper }}
+                            </p>
+
+                            <h3>{{ activity.title }}</h3>
+
+                            <p>
+                                {{ activity.description }}
+                            </p>
+
+                            <p class="activity-date">
+                                {{ activity.activity_date }}
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="activities-empty">
+
+                    <h3>Our Activities Are Growing</h3>
+
+                    <p>
+                        Our activities will appear here as we continue
+                        our journey of creating meaningful change.
+                    </p>
+
+                </div>
+
+            {% endif %}
 
         </div>
 
@@ -64,27 +133,120 @@ Gallery
 
 </section>
 
-<section class="support-section">
+
+<!-- ==========================================
+     FOLLOW OUR JOURNEY
+========================================== -->
+
+<section class="activities-social">
 
     <div class="container">
 
-        <p class="section-label">MEMORIES</p>
+        <p class="section-label">STAY CONNECTED</p>
 
         <h2>
-
-            Every Picture
+            Follow Our
             <br>
-
-            <em>Creates Inspiration</em>
-
+            <em>Journey</em>
         </h2>
 
-        <p class="support-text">
-
-            Soon we'll showcase photographs from our tree plantations,
-            blood donation camps, community visits, and other initiatives.
-
+        <p class="social-intro">
+            Discover our initiatives, meet the people behind our work,
+            and stay connected with the change we are creating together.
         </p>
+
+
+        <div class="social-links">
+
+            <a href="https://www.youtube.com/@vkfbw2019" class="social-card" target="https://www.youtube.com/@vkfbw2019"
+               rel="noopener noreferrer">
+
+                <span class="social-icon">▶</span>
+
+                <div>
+                    <h3>YouTube</h3>
+                    <p>Watch our activities and stories</p>
+                </div>
+
+                <span class="social-arrow">↗</span>
+
+            </a>
+
+
+            <a href="https://www.instagram.com/vkfbw2019" class="social-card" target="https://www.instagram.com/vkfbw2019"
+               rel="noopener noreferrer">
+
+                <span class="social-icon">◎</span>
+
+                <div>
+                    <h3>Instagram</h3>
+                    <p>Explore moments from our journey</p>
+                </div>
+
+                <span class="social-arrow">↗</span>
+
+            </a>
+
+            <a href="https://www.facebook.com/vasudhaivakutumbakam2019" class="social-card" target="https://www.facebook.com/vasudhaivakutumbakam2019"
+               rel="noopener noreferrer">
+
+                <span class="social-icon">FB</span>
+
+                <div>
+                    <h3>Facebook</h3>
+                    <p>Join our community and stay updated</p>
+                </div>
+
+                <span class="social-arrow">↗</span>
+
+            </a>
+
+            <a href="https://in.linkedin.com/company/vkfbw2019" class="social-card" target="https://in.linkedin.com/company/vkfbw2019"
+               rel="noopener noreferrer">
+
+                <span class="social-icon">in</span>
+
+                <div>
+                    <h3>LinkedIn</h3>
+                    <p>Connect with our team and stay updated</p>
+                </div>
+
+                <span class="social-arrow">↗</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     CLOSING CTA
+========================================== -->
+
+<section class="activities-cta">
+
+    <div class="container">
+
+        <p class="section-label">BE PART OF OUR JOURNEY</p>
+
+        <h2>
+            Be Part Of
+            <br>
+            <em>The Change.</em>
+        </h2>
+
+        <p>
+            Every helping hand, every kind act, and every small effort
+            brings us closer to a better world.
+        </p>
+
+        <a href="/contact" class="activities-cta-button">
+            Get Involved
+            <span>↗</span>
+        </a>
 
     </div>
 

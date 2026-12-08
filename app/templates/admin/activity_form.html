@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} | Admin Portal</title>
+
+    <style>
+        :root {
+            --forest: #244b38;
+            --forest-dark: #183526;
+            --cream: #f8f6ef;
+            --gold: #b99a5b;
+            --text: #29372e;
+            --muted: #7b857c;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 240px;
+            background: var(--forest-dark);
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .brand {
+            font-size: 19px;
+            font-weight: bold;
+            line-height: 1.5;
+            margin-bottom: 40px;
+        }
+
+        .brand span {
+            display: block;
+            color: #b9c8bb;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            display: block;
+            color: #dce5dc;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--forest);
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 40px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            color: var(--forest-dark);
+            font-size: 30px;
+            font-weight: 500;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .form-card {
+            background: white;
+            border: 1px solid #e8e6dc;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 800px;
+            margin-top: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 9px;
+            color: var(--forest-dark);
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dcded5;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text);
+            background: white;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: 2px solid #b9c8bb;
+            border-color: var(--forest);
+        }
+
+        .current-image {
+            width: 150px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .help {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--forest);
+            color: white;
+            text-decoration: none;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .cancel {
+            background: #e4eadf;
+            color: var(--forest);
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            Vasudhaiva Kutumbakam
+            <span>ADMIN PORTAL</span>
+        </div>
+
+        <a href="/admin/dashboard" class="nav-link">◈ Dashboard</a>
+        <a href="/admin/activities" class="nav-link">◇ Activities & Gallery</a>
+        <a href="/admin/activities/new" class="nav-link active">+ Add Activity</a>
+        <a href="/" class="nav-link">← View Website</a>
+        <a href="/admin/logout" class="nav-link">↪ Logout</a>
+    </aside>
+
+    <main class="main">
+
+        <p class="eyebrow">CONTENT MANAGEMENT</p>
+        <h1>{{ page_title }}</h1>
+        <p class="subtitle">
+            Add the details of your organisation's community activity.
+        </p>
+
+        <section class="form-card">
+
+            <form
+                method="POST"
+                action="{{ form_action }}"
+                enctype="multipart/form-data"
+            >
+
+                <div class="form-group">
+                    <label for="title">Activity Title *</label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        required
+                        maxlength="200"
+                        value="{{ activity['title'] if activity else '' }}"
+                        placeholder="e.g. Community Tree Planting"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category *</label>
+
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+
+                        {% set categories = [
+                            "Environment and Nature",
+                            "Education and Mentoring",
+                            "Healthcare and Donation",
+                            "Food and Essential Needs",
+                            "Community Infrastructure",
+                            "Women Empowerment and Inclusion",
+                            "Disaster Relief",
+                            "Civic Responsibility",
+                            "Knowledge and Technology",
+                            "Other"
+                        ] %}
+
+                        {% for category in categories %}
+                        <option
+                            value="{{ category }}"
+                            {% if activity and activity["category"] == category %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ category }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="activity_date">Activity Date *</label>
+
+                    <input
+                        type="date"
+                        id="activity_date"
+                        name="activity_date"
+                        required
+                        value="{{ activity['activity_date'] if activity else '' }}"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        required
+                        maxlength="5000"
+                        placeholder="Describe the activity, its purpose and its impact..."
+                    >{{ activity["description"] if activity else "" }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">Activity Image</label>
+
+                    {% if activity and activity["image_path"] %}
+                        <img
+                            src="{{ activity['image_path'] }}"
+                            alt="Current activity image"
+                            class="current-image"
+                        >
+                        <p class="help">
+                            Upload a new image only if you want to replace the current one.
+                        </p>
+                    {% endif %}
+
+                    <input
+                        type="file"
+                        id="image"
+                        name="image"
+                        accept="image/jpeg,image/png,image/webp"
+                    >
+
+                    <p class="help">
+                        JPG, PNG or WEBP. Maximum size: 5 MB.
+                    </p>
+                </div>
+
+                <div class="buttons">
+                    <button type="submit" class="button">
+                        {{ "Update Activity" if activity else "Save Activity" }}
+                    </button>
+
+                    <a href="/admin/activities" class="button cancel">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

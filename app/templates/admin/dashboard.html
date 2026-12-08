@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Vasudhaiva Kutumbakam</title>
+
+    <style>
+        :root {
+            --forest: #244b38;
+            --forest-dark: #183526;
+            --cream: #f8f6ef;
+            --sage: #e4eadf;
+            --gold: #b99a5b;
+            --text: #29372e;
+            --muted: #7b857c;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: var(--forest-dark);
+            color: var(--white);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: bold;
+            line-height: 1.5;
+            margin-bottom: 45px;
+        }
+
+        .brand span {
+            display: block;
+            font-size: 11px;
+            color: #c5d2c5;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        .nav-title {
+            font-size: 11px;
+            color: #a8b8aa;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .nav-link {
+            display: block;
+            text-decoration: none;
+            color: #dce5dc;
+            padding: 14px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--forest);
+            color: white;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 30px;
+        }
+
+        .sidebar-bottom a {
+            color: #dce5dc;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* Main content */
+        .main {
+            flex: 1;
+            padding: 40px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 500;
+            color: var(--forest-dark);
+        }
+
+        .welcome {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .view-site {
+            display: inline-block;
+            background: var(--forest);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        /* Overview cards */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border: 1px solid #e8e6dc;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .stat-number {
+            color: var(--forest);
+            font-size: 32px;
+            font-weight: 600;
+        }
+
+        .stat-note {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        /* Activities section */
+        .section {
+            background: var(--white);
+            border: 1px solid #e8e6dc;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-size: 20px;
+            color: var(--forest-dark);
+            font-weight: 500;
+        }
+
+        .add-button {
+            background: var(--forest);
+            color: white;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 55px 20px;
+            background: var(--cream);
+            border-radius: 10px;
+        }
+
+        .empty-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            color: var(--forest-dark);
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main {
+                padding: 25px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 20px;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                Vasudhaiva Kutumbakam
+                <span>ADMIN PORTAL</span>
+            </div>
+
+            <p class="nav-title">WORKSPACE</p>
+
+            <a href="/admin/dashboard" class="nav-link active">
+                ◈ Dashboard
+            </a>
+
+            <a href="/admin/activities" class="nav-link">
+                ◇ Activities & Gallery
+            </a>
+
+            <a href="/admin/activities/new" class="nav-link">
+                + Add Activity
+            </a>
+            <a href="/admin/logout" class="nav-link">
+    ↪ Logout
+</a>
+            <div class="sidebar-bottom">
+                <a href="/">← View Public Website</a>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">ADMINISTRATION</p>
+                    <h1>Dashboard</h1>
+                    <p class="welcome">
+                        Welcome back. Manage your activities and community stories.
+                    </p>
+                </div>
+
+                <a href="/" class="view-site">
+                    View Website ↗
+                </a>
+            </header>
+
+            <!-- Overview cards -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <p class="stat-label">Total Activities</p>
+                    <p class="stat-number">0</p>
+                    <p class="stat-note">Activities published</p>
+                </div>
+
+                <div class="stat-card">
+                    <p class="stat-label">Gallery Photos</p>
+                    <p class="stat-number">0</p>
+                    <p class="stat-note">Community moments captured</p>
+                </div>
+
+                <div class="stat-card">
+                    <p class="stat-label">Website Status</p>
+                    <p class="stat-number">Active</p>
+                    <p class="stat-note">Your public website is running</p>
+                </div>
+
+            </section>
+
+            <!-- Activities management -->
+            <section class="section">
+
+                <div class="section-header">
+                    <h2>Recent Activities</h2>
+
+                    <a href="/admin/activities/new" class="add-button">
+                        + Add Activity
+                    </a>
+                </div>
+
+                <div class="empty-state">
+                    <div class="empty-icon">◇</div>
+
+                    <h3>No activities added yet</h3>
+
+                    <p>
+                        Your activities will appear here once you add them.
+                        <br>
+                        Start by creating your first community activity.
+                    </p>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+</body>
+</html>

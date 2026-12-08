@@ -205,3 +205,160 @@ section{
     margin-bottom:60px;
 
 }
+
+/* ==========================================
+   DYNAMIC ACTIVITY IMAGES
+========================================== */
+
+.activity-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery-item-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 18px;
+    color: #ffffff;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.65)
+    );
+    font-size: 15px;
+}
+
+.activity-date {
+    margin-top: 12px;
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.activities-empty {
+    padding: 40px 20px;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+/* Contact Form Success Message */
+
+.contact-success {
+    background: #e8f3e8;
+    color: #285b36;
+    border: 1px solid #b8d8bd;
+    padding: 18px 22px;
+    border-radius: 8px;
+    margin: 25px 0;
+    font-size: 15px;
+    line-height: 1.7;
+}
+/* ==========================================
+   CONTACT PAGE
+========================================== */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+    margin-top: 45px;
+    align-items: start;
+}
+
+/* Contact information */
+
+.contact-info h3 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+    color: var(--forest);
+}
+
+.contact-info h3:first-child {
+    margin-top: 0;
+}
+
+.contact-info p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* Contact form */
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px 18px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    background: var(--parchment);
+    font-size: 1rem;
+    font-family: "DM Sans", sans-serif;
+    color: var(--forest);
+    transition: border-color 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--forest);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.contact-form button {
+    width: 220px;
+    max-width: 100%;
+    cursor: pointer;
+}
+
+/* Success message */
+
+.contact-success {
+    margin-top: 25px;
+    padding: 18px 22px;
+    background: var(--parchment);
+    border-left: 4px solid var(--forest);
+    color: var(--forest);
+    border-radius: 8px;
+    font-family: "DM Sans", sans-serif;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        margin-top: 30px;
+    }
+
+    .contact-form button {
+        width: 100%;
+    }
+}
