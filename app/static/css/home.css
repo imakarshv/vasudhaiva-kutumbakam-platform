@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 /* ==========================================
    HERO — CIRCLE OF LIFE
 ========================================== */
@@ -7,6 +8,15 @@
     font-weight: normal;
     font-style: normal;
 }
+
+@font-face {
+    font-family: "Just Another Hand";
+    src: url("/static/fonts/JustAnotherHand-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
 .hero {
     min-height: 730px;
     position: relative;
@@ -106,7 +116,7 @@
 
     font-family: "DM Sans", sans-serif;
 
-    font-size: 1.12rem;
+    font-size: 1.4rem;
 
     font-weight: 700;
 
@@ -120,7 +130,7 @@
 
     margin: 0;
 
-    font-family: Georgia, serif;
+    font-family: "DM Sans", sans-serif;
 
     font-size: .91rem;
 
@@ -250,13 +260,13 @@
 .orbit-outer {
     inset: 1%;
 
-    border: 1px solid rgba(184,163,84,.52);
+    border: none;
 }
 
 .orbit-middle {
     inset: 9%;
 
-    border: 1px dashed rgba(184,163,84,.32);
+    border: none;
 }
 
 /* ==========================================
@@ -268,7 +278,7 @@
     inset: 2%;
     border-radius: 50%;
     overflow: hidden;
-    border: 2px solid rgba(190,158,61,.85);
+    border: none;
 }
 
 .photo-wheel {
@@ -312,22 +322,22 @@
             #092b1b 100%
         );
 
-    border: 1px solid #b8a354;
+    border: 2px solid rgba(190,158,61,.85);
 
     box-shadow:
         0 8px 30px rgba(0,0,0,.5);
 }
 
 .circle-logo {
-    width: 30px;
-    height: 30px;
+    width: 130px;
+    height: 130px;
 
     display: flex;
 
     align-items: center;
     justify-content: center;
 
-    border: 1px solid #b8a354;
+    border: none;
 
     border-radius: 50%;
 
@@ -335,9 +345,9 @@
 
     font-family: "DM Sans", sans-serif;
 
-    font-size: .55rem;
+    
 
-    font-weight: 700;
+    
 
     margin-bottom: 6px;
 }
@@ -450,12 +460,14 @@
 
 .give-do-share .container {
     width: 100%;
-    max-width: 1400px;
+    max-width: 1500px;
+    padding: 0 40px;
+    box-sizing: border-box;
     margin: 0 auto;
 
     display: grid;
-    grid-template-columns: 0.75fr 2.5fr 0.65fr;
-    gap: 30px;
+    grid-template-columns: 0.8fr 2.2fr;
+    gap: 50px;
     align-items: center;
 }
 
@@ -474,8 +486,7 @@
 
 .gds-intro h2 em {
     color: var(--leaf);
-    font-style: italic;
-}
+    font-style: normal;}
 
 .gds-lead {
     margin: 18px 0 8px;
@@ -533,64 +544,12 @@
 }
 
 .gds-card p {
-    max-width: 190px;
+    max-width: 250px;
     margin: 0 auto;
-    font-size: .9rem;
+    font-size: .875rem;
     line-height: 1.5;
 }
- /* ==========================================
-   RIGHT PHILOSOPHY PANEL
-========================================== */
 
-.gds-philosophy {
-    border-left: 1px solid rgba(31, 72, 52, .22);
-    padding-left: 28px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-}
-
-.gds-principle {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-}
-
-.gds-icon {
-    flex: 0 0 28px;
-
-    width: 28px;
-    height: 28px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: 1px solid rgba(31, 72, 52, .35);
-    border-radius: 50%;
-
-    color: var(--leaf);
-
-    font-size: .9rem;
-}
-
-.gds-principle p {
-    margin: 0;
-
-    color: var(--forest);
-
-    font-family: "DM Sans", sans-serif;
-    font-size: .72rem;
-    line-height: 1.45;
-}
-
-.gds-principle strong {
-    display: block;
-
-    font-weight: 700;
-    color: var(--forest);
-}
 
 /* RESPONSIVE */
 
