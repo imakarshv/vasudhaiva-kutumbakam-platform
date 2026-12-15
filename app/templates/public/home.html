@@ -291,13 +291,11 @@ Home
 
             <div class="initiative-story-image">
             <img
-                src="{{ url_for('static', path='images/initiatives/dhanyosmi-dharani.jpg') }}"
+                src="{{ url_for('static', path='images/initiatives/dhanyosmi-dharani.png') }}"
                 alt="Dhanyosmi Dharani">
             </div>
 
             <div class="initiative-story-content">
-
-            <span class="initiative-number">01</span>
 
             <p class="initiative-category">
                 ENVIRONMENT
@@ -321,16 +319,14 @@ Home
 
             <div class="initiative-story-image">
             <img
-                src="{{ url_for('static', path='images/initiatives/jyothirgamaya.jpg') }}"
+                src="{{ url_for('static', path='images/initiatives/jyothirgamaya.png') }}"
                 alt="Jyothirgamaya">
             </div>
 
             <div class="initiative-story-content">
 
-            <span class="initiative-number">02</span>
-
             <p class="initiative-category">
-                EDUCATION
+                LEADING TO LIGHT
             </p>
 
             <h3>Jyothirgamaya</h3>
@@ -339,7 +335,7 @@ Home
 
             <p class="initiative-description">
                 Inspiring young minds through educational activities,
-                mentorship, school and orphanage visits, and meaningful
+                mentorship, school and orphanage visits, and creating meaningful
                 experiences that encourage learning and confidence.
             </p>
 
@@ -348,7 +344,11 @@ Home
             </article>
 
         </div>
-
+        <div class="hero-buttons">
+        <a href="/gallery" class="btn-primary">
+                    Learn More
+        </a>
+        </div>
     </div>
 
 </section>
@@ -391,52 +391,7 @@ Home
     </div>
 
 </section>
-<section class="upcoming-events">
 
-    <div class="container">
-
-        <p class="section-label">
-            UPCOMING EVENTS
-        </p>
-
-        <h2>
-            Join Our
-            <br>
-            Community Events
-        </h2>
-
-        <p class="section-intro">
-
-            Be part of our upcoming initiatives and help us create
-            meaningful change together.
-
-        </p>
-
-        <div class="events-grid">
-
-            <div class="event-card">
-
-                <div class="event-date">
-                    Coming Soon
-                </div>
-
-                <h3>New Events Will Be Announced</h3>
-
-                <p>
-
-                    Our upcoming events will be published here.
-                    Stay connected through our website and social
-                    media for announcements.
-
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
 <section class="gallery-preview">
 
     <div class="container">
@@ -453,26 +408,45 @@ Home
 
         <p class="section-intro">
 
-            Every photograph reflects our journey of service,
+            Every activity reflects our journey of service,
             compassion, and community.
 
         </p>
 
         <div class="gallery-grid">
 
-            <img
-                src="{{ url_for('static', path='images/gallery/gallery1.jpg') }}"
-                alt="Gallery Image">
-
-            <img
-                src="{{ url_for('static', path='images/gallery/gallery2.jpg') }}"
-                alt="Gallery Image">
-
-            <img
-                src="{{ url_for('static', path='images/gallery/gallery3.jpg') }}"
-                alt="Gallery Image">
-
+            <div class="video-container">
+            <iframe
+            src="https://www.youtube.com/embed/qu89aV4HH-4"
+            title="Vasudhaiva Kutumbakam NGO Video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+            </iframe>
+    
+            </div> 
+            <div class="video-container">
+            <iframe
+            src="https://www.youtube.com/embed/Q9Lav5nxcaI"
+            title="Vasudhaiva Kutumbakam NGO Video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+            </iframe>
+    
+            </div> 
+            <div class="video-container">
+            <iframe
+            src="https://www.youtube.com/embed/6cGjl2IdDzQ"
+            title="Vasudhaiva Kutumbakam NGO Video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+            </iframe>
+    
+            </div> 
         </div>
+            
 
         <div class="gallery-button">
 
@@ -512,17 +486,11 @@ Home
 
         </p>
 
-        <div class="hero-buttons">
+        <div class="gallery-button">
 
             <a href="/contact" class="btn-primary">
 
                 Become a Volunteer
-
-            </a>
-
-            <a href="/contact" class="btn-secondary">
-
-                Contact Us
 
             </a>
 
